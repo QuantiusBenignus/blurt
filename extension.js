@@ -23,14 +23,26 @@ const STOP_RECORDING_KEYBINDING = 'stop-recording';
 // script path got a second "wsi" appended (".../wsi/wsi"). Either way
 // the extension reported "wsi script not found" for a correct setup
 // (issues #11 and #13).
+//
+// Repo policy: the extension must not resolve executables outside $HOME,
+// so a resolved path without the home prefix yields null and the caller
+// shows the standard not-found error. path_has_prefix() handles the
+// separator boundary correctly (a naive startsWith(homeDir) would match
+// "/home/user2/wsi" against homeDir "/home/user").
 function resolveWsiScriptPath(homeDir, configuredPath) {
     const trimmed = configuredPath.trim().replace(/\/+$/, '');
     const dir = GLib.path_is_absolute(trimmed)
         ? trimmed
         : GLib.build_filenamev([homeDir, trimmed]);
-    return GLib.path_get_basename(dir) === 'wsi'
+    const resolved = GLib.path_get_basename(dir) === 'wsi'
         ? dir
         : GLib.build_filenamev([dir, 'wsi']);
+    // Canonicalize first so a relative "../" cannot slip past the lexical
+    // prefix check ("/home/user/../other/wsi" has the home prefix as text
+    // but resolves outside it).
+    const path = GLib.canonicalize_filename(resolved, null);
+
+    return GLib.path_has_prefix(path, homeDir) ? path : null;
 }
 
 const STYLE_NORMAL = 'si-label';
@@ -85,8 +97,12 @@ export default class BlurtExtension extends Extension {
 
         this._asrPath = resolveWsiScriptPath(homeDir, whisperPath);
 
-        const file = Gio.File.new_for_path(this._asrPath);
-        if (!file.query_exists(null) || !file.query_info('access::can-execute', Gio.FileQueryInfoFlags.NONE, null)?.get_attribute_boolean('access::can-execute')) {
+        // file_test also rejects directories, whose execute bit is set on
+        // Linux (e.g. a wsi directory); a null path means the configured
+        // value resolved outside $HOME and is rejected by policy.
+        if (!this._asrPath ||
+            !GLib.file_test(this._asrPath, GLib.FileTest.IS_EXECUTABLE) ||
+            GLib.file_test(this._asrPath, GLib.FileTest.IS_DIR)) {
              logError(new Error(`wsi script not found or not executable at: ${this._asrPath}`), this.metadata.name);
              this._args = [];
              this._updateIndicatorStyle(STYLE_ERROR);
