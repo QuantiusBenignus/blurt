@@ -26,7 +26,7 @@ const STOP_RECORDING_KEYBINDING = 'stop-recording';
 //
 // Repo policy: the extension must not resolve executables outside $HOME,
 // so a resolved path without the home prefix yields null and the caller
-// shows the standard not-found error. path_has_prefix() handles the
+// shows the standard not-found error. str_has_prefix() handles the
 // separator boundary correctly (a naive startsWith(homeDir) would match
 // "/home/user2/wsi" against homeDir "/home/user").
 function resolveWsiScriptPath(homeDir, configuredPath) {
@@ -42,7 +42,7 @@ function resolveWsiScriptPath(homeDir, configuredPath) {
     // but resolves outside it).
     const path = GLib.canonicalize_filename(resolved, null);
 
-    return GLib.path_has_prefix(path, homeDir) ? path : null;
+    return GLib.str_has_prefix(path, homeDir) ? path : null;
 }
 
 const STYLE_NORMAL = 'si-label';
