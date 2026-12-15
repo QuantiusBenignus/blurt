@@ -89,7 +89,7 @@ export default class BlurtPreferences extends ExtensionPreferences {
         // For simplicity, adding a basic label here. Might need wrapping.
         const infoLabel = new Gtk.Label({
             label: _(
-                "Press CTRL+ALT+a (default) to start recording. Icon \u{1E04} changes style.\n" +
+                "Press CTRL+ALT+a (default) to start recording. Icon a\u{031E} changes style.\n" +
                 "Talk, then pause or press CTRL+ALT+z (default shortcut) to stop.\n" +
                 "Speech input can also be toggled START/STOP by left-clicking the Icon.\n\n" +
                 "Change keyboard shortcuts via the extension's gschema.xml file.\n" +
