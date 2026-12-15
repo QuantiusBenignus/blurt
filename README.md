@@ -18,8 +18,8 @@ The current code in `main` is tested on and supports ver. 49 and lower (and like
 
 **UPDATE: GNOME SHELL versions 48 and 49 are now supported in the main branch**. If installing directly from the [GNOME extensions website](https://extensions.gnome.org/extension/6742/blurt/), please, **get the "wsi" script from this repository** The unified functionality script `wsi` in the master branch is in sync with versions 6 and 8 of the extension published at [GNOME extensions](https://extensions.gnome.org/extension/6742/blurt/).
 
-When Blurt is enabled (indicated with &#x1E04; in the top bar), one can input text from speech into any editable field (such as the text editor in the screencast below). This is done by pressing a key combination (<CTRL+ALT+a> is the default), triggering a speech recognizer process that records a speech clip from the microphone, transcribes it with whisper.cpp and sends the result to the PRIMARY selection or Clipboard under X11 or Wayland.
-When recording speech, a microphone indicator appears in the top bar and the color of the extension indicator &#x1E04; becomes yellow.
+When Blurt is enabled (indicated with a̞ in the top bar), one can input text from speech into any editable field (such as the text editor in the screencast below). This is done by pressing a key combination (<CTRL+ALT+a> is the default), triggering a speech recognizer process that records a speech clip from the microphone, transcribes it with whisper.cpp and sends the result to the PRIMARY selection or Clipboard under X11 or Wayland.
+When recording speech, a microphone indicator appears in the top bar and the color of the extension indicator a̞ becomes yellow.
 The disappearance of the microphone icon from the top bar indicates that the recognizer has "blurted" a snippet of text that can be pasted with the middle mouse button. (Note that on slower systems there may be a slight delay after the microphone icon disappears and before the text reaches the clipboard due to the time needed for transcription. On my computer it is less than 300 ms for an average paragraph of spoken text).
 
 The convenience that this extension affords is demonstrated in this screencast (note the microphone icon at the top when recording):
@@ -30,9 +30,9 @@ The convenience that this extension affords is demonstrated in this screencast (
 #### Basic UI:
 |Action|Hotkey|Mouse|
 |----|----|----|
-|START RECORDING| hotkey (e.g. <CTRL+ALT+a>) | MB1 (left) click Ḅ indicator|
-|STOP RECORDING| hotkey (e.g. <CTRL+ALT+z> | MB1 (left) click Ḅ indicator|
-|PREFERENCES| |MB3 (right) click Ḅ indicator|
+|START RECORDING| hotkey (e.g. <CTRL+ALT+a>) | MB1 (left) click a̞ indicator|
+|STOP RECORDING| hotkey (e.g. <CTRL+ALT+z> | MB1 (left) click a̞ indicator|
+|PREFERENCES| |MB3 (right) click a̞ indicator|
 |PASTE TEXT|with <CTRL+V> when set  or| MB2 (middle) click in text area|
 |AUTOPASTE TEXT|on STOP RECORDING|Automatic w. xdotool|
 
